@@ -19,15 +19,18 @@
 #include "point.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdio>// this line is needed for stderr
 #include <ios>
 #include <iostream>
 #include <limits>
 #include <memory>
 #include <optional>
+#include <print>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
+// import <cstdio>;// this line is needed for stderr
 
 namespace eda {
 
@@ -99,7 +102,7 @@ private:
           && child_bounds[i][0].z <= child_bounds[i][1].z) {
         children[i] = std::make_unique<Octree>(child_bounds[i][0], child_bounds[i][1], threshold);
       } else {
-        std::cerr << "Warning: invalid bounds for children " << i << ". Child not created." << std::endl;
+        std::println(stderr, "Warning: invalid bounds for children {}. Child not created.", i);
       }
     }
 
@@ -170,7 +173,7 @@ public:
   void print()
   {
     if (not is_leaf()) {
-      cout << "octree:" << "(" << bottom_left() << ")" << " " << "h: (" << h() << ")" << endl;
+      std::println("octree: ({}) h:({})", bottom_left(), h());
       for (int i = 0; i < 8; i++) { children[i]->print_r(1); }
     } else {
       // cout << "leaf:" << " ";
@@ -180,17 +183,21 @@ public:
   }
   void tab(int deep)
   {
-    cout << deep << " ";
-    for (int i = 0; i < deep; i++) { cout << "-"; }
+    std::print("{} ", deep);
+    for (int i = 0; i < deep; i++) { std::print("-"); }
   }
 
   void print_r(int deep = 0)
   {
-    std::string str;
-    cin >> str;
+    static int count = 0;
+    count++;
+    if (count % 10 == 0) {
+      std::string str{};
+      cin >> str;
+    }
     if (not is_leaf()) {
       tab(deep);
-      cout << "octree:" << "(" << bottom_left() << ")" << " " << "h: (" << h() << ")" << endl;
+      std::println("octree: ({}) h:({})", bottom_left(), h());
       for (int i = 0; i < 8; i++) { children[i]->print_r(deep + 1); }
     } else {
       tab(deep);
@@ -256,8 +263,8 @@ public:
     } else {
       z_order octant = p.z_order_in_relation_to_mid(mid);
       if (children[octant]) {
-        cout << "(" << bottom_left() << ")" << endl;
-        cout << "h: " << h() << endl;
+        println("({})", bottom_left());
+        println("h: {}", h());
         return children[octant]->exist(p);
       } else {
         return false;

@@ -21,6 +21,7 @@
 #include <cstddef>
 #include <fstream>
 #include <iostream>
+#include <print>
 #include <utility>
 #include <vector>
 
@@ -46,6 +47,7 @@ double max_y = -I_INF;
 double max_z = -I_INF;
 eda::Point min_p{};
 eda::Point max_p{};
+eda::Point h{};
 
 vector<eda::Point> input_file()
 {
@@ -85,10 +87,6 @@ vector<eda::Point> input_console()
     ps[i] = p;
   }
 
-  min_p = eda::Point{ .x = min_x, .y = min_y, .z = min_z };
-  max_p = eda::Point{ .x = max_x, .y = max_y, .z = max_z };
-
-
   return ps;
 }
 
@@ -122,25 +120,30 @@ int main()
   };
 
   int n;
+  println("input the number of commands: ");
   cin >> n;
   while (n--) {
     // cout << "n:" << n;
+    std::print("option:");
     char option{};
     cin >> option;
     if (option == eda::interface::print) {
       octree.print();
       continue;
     }
+    std::print("input point:");
     eda::Point p{};
     cin >> p;
 
     switch (option) {
-    case eda::interface::exists: cout << exists(p) << "\n"; break;
+    case eda::interface::exists: println("{}", exists(p)); break;
     case eda::interface::insert: insert(p); break;
     case eda::interface::find_closest:
+      std::print("input radius:");
       int r{};
       cin >> r;
-      cout << find_closest(p, r) << endl;
+      println("{}", find_closest(p, r));
+
       break;
 
       // default: cout << "UNEXPECTED:" << option << "\n"; break;

@@ -17,6 +17,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include <cmath>
+#include <format>
 #include <ios>// Defines std::ios_base
 #include <iostream>
 
@@ -82,4 +83,21 @@ std::istream &operator>>(std::istream &is, eda::Point &p)
 
 
 }// namespace eda
+
+
+// Specialize std::formatter for eda::Point
+template<> struct std::formatter<eda::Point>
+{
+  constexpr auto parse(std::format_parse_context &ctx)
+  {
+    return ctx.begin();// No custom formatting options
+  }
+
+  auto format(const eda::Point &p, std::format_context &ctx) const
+  {
+    return std::format_to(ctx.out(), "{},{},{}", p.x, p.y, p.z);
+  }
+};
+
+
 #endif// __POINT_H__
